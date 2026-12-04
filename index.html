@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EcoTrack – Smart Waste Management Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--g:#16a34a;--gd:#14532d;--gl:#dcfce7;--bg:#f4f8f5;--card:#fff;--tx:#1f2937;--mu:#64706a;--bd:#e1e9e3;--ch:#1b2420;--on:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g:#4ade80;--gd:#bbf7d0;--gl:#163322;--bg:#0f1512;--card:#18211c;--tx:#e8efe9;--mu:#9aa89e;--bd:#27332b;--ch:#0a0f0c;--on:#0f1512}}
+*{box-sizing:border-box}html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',Figtree,sans-serif;line-height:1.1;margin:0}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:20;background:var(--ch);color:#fff}
+nav .w{display:flex;align-items:center;gap:8px;height:60px}
+.logo{font:800 20px 'Bricolage Grotesque';display:flex;gap:8px;align-items:center;margin-right:auto}
+.logo i{width:26px;height:26px;border-radius:8px;background:#22c55e;display:grid;place-items:center;font-style:normal;font-size:15px}
+nav a.l{padding:8px 12px;border-radius:10px;color:#cfe0d3;font-weight:500}nav a.l:hover,nav a.l.on{background:#ffffff1f;color:#fff}
+.menu{display:none;background:none;border:0;color:#fff;font-size:26px;cursor:pointer}
+.links{display:flex;gap:2px;align-items:center}
+@media(max-width:820px){.menu{display:block}.links{display:none;position:absolute;top:60px;left:0;right:0;background:var(--ch);flex-direction:column;align-items:stretch;padding:8px 16px 16px}.links.open{display:flex}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:11px 20px;font-weight:600;cursor:pointer;background:var(--g);color:var(--on);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px #16a34a40}.btn:active{transform:none}
+.btn.o{background:transparent;color:var(--tx);box-shadow:inset 0 0 0 2px var(--bd)}.btn.o:hover{box-shadow:inset 0 0 0 2px var(--g)}
+.btn.s{padding:7px 14px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:20px}
+.hero{background:var(--ch);color:#fff;padding:56px 0 64px}
+.hero .w{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+@media(max-width:820px){.hero .w{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(36px,6vw,62px);font-weight:800;letter-spacing:-.03em}
+.hero p{color:#b7cbbd;max-width:46ch;margin:18px 0 26px}
+.hero .btn.o{color:#fff;box-shadow:inset 0 0 0 2px #ffffff40}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-34px;position:relative}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stats b{display:block;font:800 32px 'Bricolage Grotesque';color:var(--g)}.stats span{color:var(--mu);font-size:14px}
+section{padding:48px 0}h2{font-size:clamp(26px,4vw,36px);font-weight:700;margin-bottom:8px}.sub{color:var(--mu);margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.rc{padding:0;overflow:hidden;transition:transform .2s,box-shadow .2s}.rc:hover{transform:translateY(-4px);box-shadow:0 14px 30px #0000001a}
+.rc .im{height:120px;display:grid;place-items:center;font-size:44px;background:var(--gl);background-size:cover;background-position:center}
+.rc .bd{padding:16px}.rc h3{font-size:18px;margin-bottom:6px}.mu{color:var(--mu);font-size:14px}
+.b{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12.5px;font-weight:600;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+label{display:block;font-weight:600;margin:14px 0 6px;font-size:14.5px}
+input,select,textarea{width:100%;padding:11px 13px;border-radius:12px;border:1.5px solid var(--bd);background:var(--card)}
+input:focus,select:focus,textarea:focus{border-color:var(--g)}
+.err{color:#dc2626;font-size:13.5px;min-height:18px;display:block;margin-top:4px}
+.drop{border:2px dashed var(--bd);border-radius:16px;padding:26px;text-align:center;cursor:pointer;background:var(--bg)}.drop:hover{border-color:var(--g)}
+.drop img{max-width:100%;max-height:200px;border-radius:12px}
+.form{max-width:560px;margin:0 auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:600px){.two{grid-template-columns:1fr}}
+.mapbox{background:var(--card);border:1px solid var(--bd);border-radius:18px;overflow:hidden}
+svg.map{display:block;width:100%;height:auto;background:var(--gl)}
+.pin{cursor:pointer;transition:r .15s}.pin:hover{r:2.6}
+.bar{height:8px;background:var(--bd);border-radius:9px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:var(--g);border-radius:9px;transition:width .4s}
+.tip{border-left:4px solid var(--g)}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:50;display:flex;flex-direction:column;gap:8px}
+.t{background:var(--ch);color:#fff;padding:12px 18px;border-radius:14px;box-shadow:0 10px 30px #0004;animation:in .25s}
+@keyframes in{from{transform:translateY(12px);opacity:0}}
+footer{background:var(--ch);color:#9fb3a5;padding:28px 0;font-size:14px}
+.chips button{border:1.5px solid var(--bd);background:var(--card);border-radius:99px;padding:6px 14px;cursor:pointer}.chips button.on{background:var(--g);color:var(--on);border-color:var(--g)}
+.tabs{display:flex;gap:6px;overflow-x:auto}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><div id="app"></div><div id="toast" role="status" aria-live="polite"></div>
+<script>
+const CATS=['Plastic','Organic','Electronic','Hazardous','Construction','Mixed'];
+const IC={Plastic:'♻️',Organic:'🍂',Electronic:'🔌',Hazardous:'☣️',Construction:'🧱',Mixed:'🗑️'};
+const SC={Pending:'#d97706','In Progress':'#2563eb',Resolved:'#16a34a'};
+const R=(id,title,cat,loc,city,st,date,x,y,desc,mine)=>({id,title,cat,loc,city,st,date,x,y,desc,mine});
+const S={user:null,q:'',cat:'All',st:'All',sel:null,img:null,
+reports:[
+R(1041,'Overflowing bins at market gate','Mixed','Hampankatta Market Rd','Mangaluru','Pending','2 Dec 2026',34,40,'Bins have not been cleared for four days; waste is spilling onto the road.'),
+R(1040,'Plastic dumped near lake','Plastic','Kadri Park Lake Rd','Mangaluru','In Progress','1 Dec 2026',52,24,'Bags of plastic bottles and wrappers left along the lakeside walkway.'),
+R(1039,'Abandoned e-waste pile','Electronic','Bejai Main Rd','Mangaluru','Pending','30 Nov 2026',44,34,'Old monitors and cables dumped beside the footpath.'),
+R(1038,'Construction debris blocking drain','Construction','Falnir Junction','Mangaluru','In Progress','29 Nov 2026',28,52,'Broken tiles and cement bags are blocking a storm drain.'),
+R(1037,'Fruit waste outside vendor lane','Organic','Central Market Lane','Mangaluru','Resolved','27 Nov 2026',38,46,'Rotting fruit attracting stray animals. Cleared by the municipal team.'),
+R(1036,'Syringes found near park bench','Hazardous','Pandeshwar Park','Mangaluru','In Progress','26 Nov 2026',24,30,'Used medical waste found near the children’s play area.'),
+R(1035,'Roadside garbage burning','Mixed','Surathkal Beach Rd','Mangaluru','Pending','25 Nov 2026',70,14,'Garbage being burned at night, causing heavy smoke.'),
+R(1034,'Plastic cups after weekend fair','Plastic','Lalbagh Ground','Mangaluru','Resolved','22 Nov 2026',58,56,'Cleanup completed by volunteers and the ward team.'),
+R(1033,'Dumped sofa on service road','Mixed','Kankanady Service Rd','Mangaluru','Resolved','20 Nov 2026',62,40,'Bulky waste removed after three days.'),
+R(1032,'Battery waste behind shop','Hazardous','Jyothi Circle','Mangaluru','Pending','19 Nov 2026',46,60,'Used batteries stacked behind a closed shop.',1)
+],
+drives:[
+{id:1,t:'Kadri Lake Cleanup',d:'Sat 12 Dec, 7:00 AM',v:'Kadri Park Gate 2',o:'Green Mangaluru Collective',n:48,g:60,j:false},
+{id:2,t:'Beach Sweep at Surathkal',d:'Sun 13 Dec, 6:30 AM',v:'Surathkal Beach',o:'Coastal Care Volunteers',n:92,g:120,j:false},
+{id:3,t:'E-Waste Collection Day',d:'Sat 19 Dec, 10:00 AM',v:'Town Hall Lawn',o:'Ward 21 Residents',n:23,g:40,j:false},
+{id:4,t:'Market Lane Clean Sprint',d:'Sun 20 Dec, 8:00 AM',v:'Central Market',o:'Traders’ Association',n:31,g:50,j:false}],
+tips:['Rinse and flatten plastic bottles before recycling them.','Keep wet and dry waste in separate bins; wet waste can become compost.','Take batteries and electronics to a collection point, never the bin.','Carry a cloth bag; one bag replaces hundreds of plastic ones.']};
+
+const $=s=>document.querySelector(s);
+const badge=s=>`<span class="b" style="--c:${SC[s]}">${s}</span>`;
+function toast(m){const e=document.createElement('div');e.className='t';e.textContent=m;$('#toast').append(e);setTimeout(()=>e.remove(),3200)}
+function card(r){return `<article class="card rc"><div class="im" ${r.img?`style="background-image:url(${r.img})"`:''}>${r.img?'':IC[r.cat]}</div><div class="bd"><div class="row" style="justify-content:space-between">${badge(r.st)}<span class="mu">${r.cat}</span></div><h3 style="margin-top:10px">${r.title}</h3><p class="mu" style="margin:4px 0 8px">${r.loc}, ${r.city} · ${r.date}</p><p style="margin:0;font-size:14.5px">${r.desc}</p></div></article>`}
+function mapSvg(small){const pins=S.reports.filter(r=>small||(S.st==='All'||r.st===S.st)).map(r=>`<circle class="pin" cx="${r.x}" cy="${r.y}" r="1.9" fill="${SC[r.st]}" stroke="#fff" stroke-width=".5" tabindex="0" role="button" aria-label="${r.title}, ${r.st}" onclick="selPin(${r.id})" onkeydown="if(event.key==='Enter')selPin(${r.id})"/>`).join('');
+return `<svg class="map" viewBox="0 0 100 70" aria-label="Map of reported waste locations"><rect width="100" height="70" fill="none"/><path d="M0 62 Q30 52 50 64 T100 56 V70 H0Z" fill="#7dd3fc" opacity=".55"/><g stroke="#fff" stroke-width="1.6" fill="none" opacity=".9"><path d="M0 30H100M0 48H100M20 0V70M45 0V70M68 0V70M0 12 L100 40"/></g><g stroke="#fff" stroke-width=".6" opacity=".8"><path d="M10 0V70M32 0V70M56 0V70M82 0V70M0 20H100M0 38H100M0 56H100"/></g>${pins}</svg>`}
+function selPin(id){S.sel=S.reports.find(r=>r.id===id);const p=$('#pinfo');if(p)p.innerHTML=S.sel?card(S.sel):''}
+function statsRow(){return `<div class="w"><div class="stats">${[['Tons of waste collected',184,'t'],['Complaints resolved',1260,''],['Active users',8400,'+'],['Wards covered',36,'']].map(s=>`<div class="card"><b data-n="${s[1]}" data-s="${s[2]}">0</b><span>${s[0]}</span></div>`).join('')}</div></div>`}
+const P={
+home:()=>`<div class="hero"><div class="w"><div><h1>Make Your City Cleaner, One Report at a Time.</h1><p>EcoTrack lets residents photograph illegal dumping, pin it on the map and follow it until the ward team clears it.</p><div class="row"><a class="btn" href="#report">Report Waste</a><a class="btn o" href="#dashboard">Explore Reports</a></div></div><div class="mapbox">${mapSvg(true)}</div></div></div>${statsRow()}
+<section><div class="w"><h2>How it works</h2><p class="sub">From a photo to a clean street in three steps.</p><div class="grid">${[['📸','Snap and describe','Upload a photo, set the location and choose the waste type.'],['🧭','We route it','Your report reaches the ward team and shows on the live map.'],['✅','Track to resolved','Follow the status from Pending to In Progress to Resolved.']].map(s=>`<div class="card"><div style="font-size:30px">${s[0]}</div><h3 style="margin:8px 0">${s[1]}</h3><p class="mu" style="margin:0">${s[2]}</p></div>`).join('')}</div></div></section>
+<section style="padding-top:0"><div class="w"><h2>Latest reports</h2><p class="sub">Recent complaints across the city.</p><div class="grid">${S.reports.slice(0,3).map(card).join('')}</div></div></section>`,
+report:()=>`<section><div class="w"><div class="form card"><h2>Report waste</h2><p class="sub">Tell us what you found and where.</p>
+<label>Photo</label><div class="drop" id="drop" tabindex="0" onclick="$('#file').click()" onkeydown="if(event.key==='Enter')$('#file').click()">${S.img?`<img src="${S.img}" alt="Preview">`:'Click to upload a photo (JPG or PNG, up to 5 MB)'}</div><input id="file" type="file" accept="image/*" hidden onchange="pickImg(this)"><span class="err" id="e-img"></span>
+<label for="loc">Location</label><input id="loc" placeholder="Street, landmark or area"><span class="err" id="e-loc"></span>
+<label for="cat">Waste category</label><select id="cat"><option value="">Select a category</option>${CATS.map(c=>`<option>${c}</option>`).join('')}</select><span class="err" id="e-cat"></span>
+<label for="desc">Description</label><textarea id="desc" rows="4" placeholder="What is the problem and how long has it been there?"></textarea><span class="err" id="e-desc"></span>
+<button class="btn" style="width:100%;margin-top:10px" onclick="submitReport()">Submit report</button></div></div></section>`,
+dashboard:()=>`<section><div class="w"><h2>Dashboard</h2><p class="sub">Search, filter and follow every complaint.</p>
+<div class="two" style="grid-template-columns:2fr 1fr 1fr;margin-bottom:18px"><input id="q" aria-label="Search reports" placeholder="Search by title or location" value="${S.q}" oninput="S.q=this.value;drawList()"><select aria-label="Category" onchange="S.cat=this.value;drawList()"><option>All</option>${CATS.map(c=>`<option ${S.cat===c?'selected':''}>${c}</option>`).join('')}</select><select aria-label="Status" onchange="S.st=this.value;drawList()"><option>All</option>${Object.keys(SC).map(c=>`<option ${S.st===c?'selected':''}>${c}</option>`).join('')}</select></div>
+<div class="row" id="counts" style="margin-bottom:18px"></div><div class="grid" id="list"></div></div></section>`,
+map:()=>`<section><div class="w"><h2>Map</h2><p class="sub">Select a marker to see the report.</p><div class="chips row" style="margin-bottom:14px">${['All',...Object.keys(SC)].map(s=>`<button class="${S.st===s?'on':''}" onclick="S.st='${s}';go()">${s}</button>`).join('')}</div>
+<div class="mapbox">${mapSvg()}</div><div class="row" style="margin:12px 0">${Object.keys(SC).map(badge).join('')}</div><div id="pinfo" style="max-width:380px"></div></div></section>`,
+community:()=>`<section><div class="w"><h2>Community cleanups</h2><p class="sub">Join a drive near you.</p><div class="grid">${S.drives.map(d=>`<div class="card"><h3>${d.t}</h3><p class="mu" style="margin:6px 0">${d.d}<br>${d.v} · ${d.o}</p><div class="bar"><i style="width:${Math.min(100,d.n/d.g*100)}%"></i></div><p class="mu" style="margin:0 0 12px">${d.n} of ${d.g} volunteers</p><button class="btn s ${d.j?'o':''}" onclick="joinDrive(${d.id})">${d.j?'Leave drive':'Join drive'}</button></div>`).join('')}</div>
+<h2 style="margin-top:44px">Awareness tips</h2><p class="sub">Small habits that keep streets clean.</p><div class="grid">${S.tips.map(t=>`<div class="card tip">${t}</div>`).join('')}</div></div></section>`,
+profile:()=>{const m=S.reports.filter(r=>r.mine),j=S.drives.filter(d=>d.j).length;return `<section><div class="w"><div class="card row" style="gap:18px"><div style="width:64px;height:64px;border-radius:50%;background:var(--g);color:var(--on);display:grid;place-items:center;font:800 26px 'Bricolage Grotesque'">${S.user.name[0].toUpperCase()}</div><div style="margin-right:auto"><h2 style="margin:0">${S.user.name}</h2><span class="mu">${S.user.email} · Mangaluru</span></div><button class="btn o s" onclick="logout()">Log out</button></div>
+<div class="stats" style="margin-top:18px">${[['Reports submitted',m.length],['Resolved',m.filter(r=>r.st==='Resolved').length],['Drives joined',j],['Eco points',m.length*10+j*25]].map(s=>`<div class="card"><b>${s[1]}</b><span>${s[0]}</span></div>`).join('')}</div>
+<h2 style="margin-top:36px">My reports</h2>${m.length?`<div class="grid" style="margin-top:14px">${m.map(card).join('')}</div>`:'<p class="sub">No reports yet. <a href="#report" style="color:var(--g);font-weight:600">Report waste</a> to get started.</p>'}</div></section>`},
+login:()=>authForm(0),register:()=>authForm(1)};
+function authForm(reg){return `<section><div class="w"><div class="form card"><h2>${reg?'Create your account':'Welcome back'}</h2><p class="sub">${reg?'Join thousands keeping their city clean.':'Log in to report and track waste.'}</p>
+${reg?`<label for="nm">Full name</label><input id="nm" autocomplete="name"><span class="err" id="e-nm"></span>`:''}<label for="em">Email</label><input id="em" type="email" autocomplete="email"><span class="err" id="e-em"></span>
+<label for="pw">Password</label><input id="pw" type="password" autocomplete="${reg?'new':'current'}-password"><span class="err" id="e-pw"></span>
+${reg?`<label for="pc">Confirm password</label><input id="pc" type="password"><span class="err" id="e-pc"></span>`:''}
+<label style="font-weight:400"><input type="checkbox" style="width:auto" onchange="$('#pw').type=this.checked?'text':'password'"> Show password</label>
+<button class="btn" style="width:100%;margin-top:8px" onclick="auth(${reg})">${reg?'Create account':'Log in'}</button>
+<p class="mu" style="text-align:center">${reg?'Already registered? <a href="#login" style="color:var(--g);font-weight:600">Log in</a>':'New here? <a href="#register" style="color:var(--g);font-weight:600">Create an account</a>'}</p></div></div></section>`}
+function drawList(){const q=S.q.toLowerCase();const l=S.reports.filter(r=>(S.cat==='All'||r.cat===S.cat)&&(S.st==='All'||r.st===S.st)&&(r.title+r.loc).toLowerCase().includes(q));
+$('#counts').innerHTML=Object.keys(SC).map(s=>badge(s).replace(s+'<',s+' · '+S.reports.filter(r=>r.st===s).length+'<')).join('');
+$('#list').innerHTML=l.length?l.map(card).join(''):'<div class="card" style="grid-column:1/-1">No reports match these filters. Clear the search or choose another category.</div>'}
+function pickImg(i){const f=i.files[0],e=$('#e-img');if(!f)return;if(!f.type.startsWith('image/')){e.textContent='Choose an image file.';return}if(f.size>5e6){e.textContent='Image must be under 5 MB.';return}
+const r=new FileReader();r.onload=()=>{S.img=r.result;$('#drop').innerHTML=`<img src="${S.img}" alt="Preview">`;e.textContent=''};r.readAsDataURL(f)}
+function setErr(m){let ok=1;for(const k in m){const e=$('#e-'+k);if(e)e.textContent=m[k];if(m[k])ok=0}return ok}
+function submitReport(){const loc=$('#loc').value.trim(),cat=$('#cat').value,desc=$('#desc').value.trim();
+if(!setErr({img:S.img?'':'Add a photo of the waste.',loc:loc.length<3?'Enter the location.':'',cat:cat?'':'Choose a category.',desc:desc.length<15?'Describe the issue in at least 15 characters.':''}))return;
+const id=1042+S.reports.length-10;S.reports.unshift({...R(id,desc.slice(0,38)+(desc.length>38?'…':''),cat,loc,'Mangaluru','Pending','4 Dec 2026',20+Math.random()*60,15+Math.random()*40,desc,1),img:S.img});S.img=null;toast('Report #'+id+' submitted. We’ll update its status here.');location.hash='dashboard'}
+function auth(reg){const em=$('#em').value.trim(),pw=$('#pw').value,nm=reg?$('#nm').value.trim():'';
+if(!setErr({nm:reg&&nm.length<2?'Enter your full name.':'',em:/^\S+@\S+\.\S+$/.test(em)?'':'Enter a valid email address.',pw:pw.length<6?'Use at least 6 characters.':'',pc:reg&&$('#pc').value!==pw?'Passwords do not match.':''}))return;
+S.user={name:nm||em.split('@')[0].replace(/^./,c=>c.toUpperCase()),email:em};try{localStorage.setItem('et_user',JSON.stringify(S.user))}catch(e){}
+toast(reg?'Account created. Welcome to EcoTrack!':'Logged in.');location.hash='dashboard'}
+function logout(){S.user=null;try{localStorage.removeItem('et_user')}catch(e){}toast('You’ve been logged out.');location.hash='home'}
+function joinDrive(id){const d=S.drives.find(x=>x.id===id);if(!S.user){toast('Log in to join a drive.');location.hash='login';return}d.j=!d.j;d.n+=d.j?1:-1;toast(d.j?'You’re in! See you at '+d.t+'.':'You left '+d.t+'.');go()}
+function count(){document.querySelectorAll('[data-n]').forEach(e=>{const n=+e.dataset.n,t=performance.now();(function f(now){const p=Math.min(1,(now-t)/1200);e.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString('en-IN')+e.dataset.s;if(p<1)requestAnimationFrame(f)})(t)})}
+function go(){let h=location.hash.slice(1)||'home';if(!P[h])h='404';if((h==='profile'||h==='report')&&!S.user){toast('Log in to continue.');h='login';history.replaceState(null,'','#login')}
+const L=[['home','Home'],['report','Report Waste'],['dashboard','Dashboard'],['map','Map'],['community','Community']];
+$('#app').innerHTML=`<nav><div class="w"><a class="logo" href="#home"><i>🌿</i>EcoTrack</a><button class="menu" aria-label="Menu" onclick="document.querySelector('.links').classList.toggle('open')">☰</button><div class="links">${L.map(l=>`<a class="l ${h===l[0]?'on':''}" href="#${l[0]}">${l[1]}</a>`).join('')}${S.user?`<a class="l ${h==='profile'?'on':''}" href="#profile">Profile</a>`:`<a class="l" href="#login">Log in</a><a class="btn s" href="#register">Sign up</a>`}</div></div></nav><main>${h==='404'?'<section><div class="w"><div class="card"><h2>Page not found</h2><p class="sub">That page doesn’t exist.</p><a class="btn" href="#home">Back to home</a></div></div></section>':P[h]()}</main><footer><div class="w">EcoTrack · Cleaner cities start with one report. </div></footer>`;
+if(h==='dashboard')drawList();if(h==='home')count();window.scrollTo(0,0)}
+addEventListener('hashchange',go);go();
+</script><script>
+/* ---- Backend connection: replaces the in-browser demo logic with real API calls ---- */
+const TK=()=>{try{return localStorage.getItem('et_token')}catch(e){return null}};
+async function api(p,o={}){const h={...(o.headers||{})};if(TK())h.Authorization='Bearer '+TK();
+const r=await fetch('/api'+p,{...o,headers:h});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Request failed');return j}
+async function refresh(){const[a,b]=await Promise.all([api('/reports'),api('/drives')]);S.reports=a;S.drives=b}
+async function load(){S.user=null;try{if(TK()){try{S.user=await api('/me')}catch(e){localStorage.removeItem('et_token')}}await refresh()}catch(e){toast('Can’t reach the server. Is it running?')}go()}
+const _pick=pickImg;pickImg=function(i){S.file=i.files[0];_pick(i)};
+async function submitReport(){const loc=$('#loc').value.trim(),cat=$('#cat').value,desc=$('#desc').value.trim();
+if(!setErr({img:S.img?'':'Add a photo of the waste.',loc:loc.length<3?'Enter the location.':'',cat:cat?'':'Choose a category.',desc:desc.length<15?'Describe the issue in at least 15 characters.':''}))return;
+const fd=new FormData();fd.append('loc',loc);fd.append('cat',cat);fd.append('desc',desc);if(S.file)fd.append('image',S.file);
+try{const r=await api('/reports',{method:'POST',body:fd});S.reports.unshift(r);S.img=null;S.file=null;toast('Report #'+r.id+' submitted. We’ll update its status here.');location.hash='dashboard'}catch(e){toast(e.message)}}
+async function auth(reg){const em=$('#em').value.trim(),pw=$('#pw').value,nm=reg?$('#nm').value.trim():'';
+if(!setErr({nm:reg&&nm.length<2?'Enter your full name.':'',em:/^\S+@\S+\.\S+$/.test(em)?'':'Enter a valid email address.',pw:pw.length<6?'Use at least 6 characters.':'',pc:reg&&$('#pc').value!==pw?'Passwords do not match.':''}))return;
+try{const r=await api('/auth/'+(reg?'register':'login'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:nm,email:em,password:pw})});
+localStorage.setItem('et_token',r.token);S.user=r.user;await refresh();toast(reg?'Account created. Welcome to EcoTrack!':'Logged in.');location.hash='dashboard'}catch(e){toast(e.message)}}
+async function logout(){try{localStorage.removeItem('et_token')}catch(e){}S.user=null;try{await refresh()}catch(e){}toast('You’ve been logged out.');location.hash='home';go()}
+async function joinDrive(id){if(!S.user){toast('Log in to join a drive.');location.hash='login';return}
+try{const d=await api('/drives/'+id+'/join',{method:'POST'});S.drives=S.drives.map(x=>x.id===id?d:x);toast(d.j?'You’re in! See you at '+d.t+'.':'You left '+d.t+'.');go()}catch(e){toast(e.message)}}
+load();
+</script>
+</body></html>
